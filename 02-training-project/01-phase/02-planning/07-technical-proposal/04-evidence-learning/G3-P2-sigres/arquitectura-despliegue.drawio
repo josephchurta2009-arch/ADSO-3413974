@@ -1,0 +1,18 @@
+<mxfile host="app.diagrams.net" modified="2026-12-02T20:15:00.000Z" agent="SIGRES-ARCH" version="24.7.17">
+  <diagram id="arch-despliegue" name="Arquitectura y Despliegue SIGRES">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1050" pageHeight="680">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="sedes" value="Nodos Locales: 3 Sedes del Restaurante (250 usuarios / 60 concurrentes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;verticalAlign=top;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="30" width="980" height="170" as="geometry"/></mxCell>
+        <mxCell id="pos" value="Terminal POS Caja + Impresora 80mm&#xa;(x3 sedes)&#xa;Navegador Web / ESC-POS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="60" y="80" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="tab" value="Tabletas Meseros (x6)&#xa;App Movil React Native&#xa;HTTPS / WSS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="380" y="80" width="250" height="90" as="geometry"/></mxCell>
+        <mxCell id="qr" value="Dispositivos Clientes (QR)&#xa;Menu Digital Web Responsive&#xa;HTTPS (sin login)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="700" y="80" width="270" height="90" as="geometry"/></mxCell>
+        <mxCell id="nube" value="Nodo Nube: DigitalOcean (SLA 99,5% mensual)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#334155;verticalAlign=top;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="30" y="270" width="980" height="290" as="geometry"/></mxCell>
+        <mxCell id="proxy" value="Reverse Proxy / TLS (Nginx + Let's Encrypt HTTPS 443)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#b45309;" vertex="1" parent="1"><mxGeometry x="260" y="315" width="520" height="50" as="geometry"/></mxCell>
+        <mxCell id="api" value="Droplet App (4 vCPU / 8 GB RAM)&#xa;Frontend Web React + Backend API REST (Node.js + Express + JWT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#1d4ed8;" vertex="1" parent="1"><mxGeometry x="120" y="410" width="380" height="100" as="geometry"/></mxCell>
+        <mxCell id="db" value="Managed PostgreSQL 16 (2 GB RAM / 160 GB SSD)&#xa;Base de Datos Centralizada + Backups/Snapshots" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#dcfce7;strokeColor=#15803d;" vertex="1" parent="1"><mxGeometry x="580" y="400" width="320" height="115" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
