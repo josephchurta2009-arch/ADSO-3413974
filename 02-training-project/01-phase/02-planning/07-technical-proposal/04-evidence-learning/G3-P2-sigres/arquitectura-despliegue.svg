@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="580" viewBox="0 0 1020 580" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1020" height="580" fill="#ffffff"/>
+  <defs>
+    <marker id="arrA" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="none" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+  </defs>
+
+  <!-- Nodos Sedes -->
+  <rect x="20" y="20" width="980" height="165" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="510" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Nodos Locales: 3 Sedes del Restaurante (250 usuarios / 60 concurrentes)</text>
+
+  <rect x="50" y="65" width="260" height="95" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="180" y="95" text-anchor="middle" font-size="12" font-weight="bold">Terminal POS Caja + Impresora 80mm</text>
+  <text x="180" y="116" text-anchor="middle" font-size="11">3 Kits (1 por sede) · Navegador Web</text>
+  <text x="180" y="135" text-anchor="middle" font-size="10.5" fill="#475569">Protocolo local: USB / ESC-POS</text>
+
+  <rect x="380" y="65" width="260" height="95" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="510" y="95" text-anchor="middle" font-size="12" font-weight="bold">Tabletas Meseros (6 unidades)</text>
+  <text x="510" y="116" text-anchor="middle" font-size="11">App Movil React Native (2 por sede)</text>
+  <text x="510" y="135" text-anchor="middle" font-size="10.5" fill="#475569">Protocolo: HTTPS / WebSockets</text>
+
+  <rect x="710" y="65" width="260" height="95" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="840" y="95" text-anchor="middle" font-size="12" font-weight="bold">Dispositivos Clientes (QR)</text>
+  <text x="840" y="116" text-anchor="middle" font-size="11">Web Responsive sin autenticacion</text>
+  <text x="840" y="135" text-anchor="middle" font-size="10.5" fill="#475569">Protocolo: HTTPS (TLS 1.2+)</text>
+
+  <!-- Conexiones HTTPS -->
+  <line x1="180" y1="160" x2="400" y2="275" stroke="#334155" stroke-width="1.5" marker-end="url(#arrA)"/>
+  <line x1="510" y1="160" x2="510" y2="275" stroke="#334155" stroke-width="1.5" marker-end="url(#arrA)"/>
+  <line x1="840" y1="160" x2="620" y2="275" stroke="#334155" stroke-width="1.5" marker-end="url(#arrA)"/>
+  <text x="510" y="222" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Internet · HTTPS (Puerto 443) + WSS</text>
+
+  <!-- Nodo Nube -->
+  <rect x="20" y="245" width="980" height="315" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="510" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Nodo Nube: DigitalOcean (SLA 99,5 % mensual)</text>
+
+  <rect x="250" y="282" width="520" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="510" y="309" text-anchor="middle" font-size="12" font-weight="bold">Reverse Proxy / Balanceo TLS (Nginx + Let's Encrypt)</text>
+
+  <line x1="420" y1="328" x2="320" y2="385" stroke="#334155" stroke-width="1.5" marker-end="url(#arrA)"/>
+  <text x="330" y="362" font-size="10.5">HTTP interno (puerto 3000)</text>
+
+  <rect x="90" y="388" width="400" height="125" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="290" y="416" text-anchor="middle" font-size="12" font-weight="bold">Servidor de Aplicaciones (Ubuntu 24.04 LTS)</text>
+  <text x="290" y="438" text-anchor="middle" font-size="11">4 vCPU / 8 GB RAM / 160 GB SSD</text>
+  <text x="290" y="460" text-anchor="middle" font-size="11">API REST (Node.js + Express + JWT)</text>
+  <text x="290" y="482" text-anchor="middle" font-size="11">Frontend Web React + Modulo Menu QR</text>
+
+  <line x1="490" y1="450" x2="585" y2="450" stroke="#334155" stroke-width="1.5" marker-end="url(#arrA)"/>
+  <text x="538" y="440" text-anchor="middle" font-size="10.5">TCP/TLS 5432</text>
+
+  <rect x="590" y="388" width="340" height="125" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="760" y="418" text-anchor="middle" font-size="12" font-weight="bold">Managed PostgreSQL 16</text>
+  <text x="760" y="440" text-anchor="middle" font-size="11">2 GB RAM / Respaldos Automaticos</text>
+  <text x="760" y="462" text-anchor="middle" font-size="11">Red privada aislada (VPC)</text>
+  <text x="760" y="484" text-anchor="middle" font-size="10.5" fill="#166534">RPO &lt;= 24 h (ajustado a 12 h en v1.1)</text>
+</svg>
