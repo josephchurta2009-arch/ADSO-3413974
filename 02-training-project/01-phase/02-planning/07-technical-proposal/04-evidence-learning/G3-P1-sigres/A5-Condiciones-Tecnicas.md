@@ -1,0 +1,12 @@
+# A5. Estimacion de Condiciones Tecnicas — SIGRES (Variante C)
+
+Todos los parametros se derivan de la **Variante C** (250 usuarios totales, 60 usuarios concurrentes en pico, 3 sedes, disponibilidad objetivo 99,5 % mensual) y son coherentes con las fichas de [A2-Fichas-Tecnicas.md](./A2-Fichas-Tecnicas.md).
+
+| # | Parametro de capacidad / servicio | Valor estimado (Variante C) | Formula o supuesto declarado | Coherencia con fichas |
+|---|---|---|---|---|
+| 1 | **Usuarios totales y concurrentes en pico** | **250** usuarios totales / **60** concurrentes simultaneos | Datos directos de la Variante C: 3 sedes (personal operativo + clientes consultando menu QR en hora pico simultanea). | `FT-SW-01` (caracteristicas 1 y 2). |
+| 2 | **Almacenamiento inicial y crecimiento anual** | **25 GB** iniciales / **+18 GB/ano** (aprox. **79 GB** a 36 meses) -> servidor con **160 GB SSD** | `Base SO + App + BD (10 GB) + imagenes menu (5 GB) + margen inicial (10 GB) = 25 GB`. Crecimiento: `3 sedes × 150 pedidos/dia × 365 dias × 15 KB/registro + logs + snapshots diarios ≈ 18 GB/ano`. Con 160 GB SSD queda mas del 50 % libre a 36 meses. | `FT-SW-02` (caracteristica 3: >= 160 GB SSD). |
+| 3 | **Ancho de banda mensual** | **120 GB/mes** estimados (capacidad contratada >= **4 TB/mes**; enlace por sede >= **20 Mbps**) | `60 concurrentes × 2 MB/sesion promedio × 30 dias × 33 ciclos diarios ≈ 118,8 GB/mes`. Con 4 TB/mes incluidos en la nube el trafico esta cubierto con amplio margen; en cada sede 20 Mbps garantizan < 1 s por consulta QR/comanda. | `FT-SW-02` (caracteristica 4) y `FT-SW-01`. |
+| 4 | **Disponibilidad objetivo y ventana maxima de caida** | **99,5 % mensual** (maximo **3,6 horas/mes** de indisponibilidad) | `720 horas/mes × (1 - 0,995) = 3,6 horas/mes` de tiempo maximo fuera de linea permitido segun Variante C. | `FT-SW-01` (caracteristica 5) y `FT-SW-02` (caracteristica 6). |
+| 5 | **Tiempo de respuesta en cocina y API** | **<= 5 segundos** en comandas a cocina / **<= 500 ms** en API REST (p95) | Requisito funcional `RF05` del SRS establece maximo 5 s para llegada de comanda a cocina; API REST con consultas indexadas responde <= 500 ms bajo 60 concurrentes. | `FT-SW-01` (caracteristicas 3 y 4). |
+| 6 | **RPO y RTO de copias de seguridad** | **RPO <= 24 horas** (backup diario) / **RTO <= 2 horas** | Respaldo automatico nocturno fuera de horario pico (03:00 a. m.) garantiza perdida maxima de 1 dia en fallo catastrofico y restauracion de instancia gestionada en <= 2 horas. | `FT-SW-01` (caracteristica 7) y `FT-SW-02` (caracteristica 5). |
